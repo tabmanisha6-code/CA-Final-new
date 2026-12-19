@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CA Final Command Centre</title>
+<meta name="description" content="CA Final Command Centre: a personal study planner, focus timer, syllabus tracker, mock score log and rewards companion for CA Final preparation.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#7461d6">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CA Final">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><div id="app"><aside class="sbar" id="sb"></aside><div class="mn"><header><h1 id="ttl"></h1><div class="hdr-r"><button id="sc" class="stc" data-a="tab" data-v="rew" aria-label="Study Stars"></button><button id="gr" data-a="tab" data-v="set" aria-label="Settings"></button></div></header><main><div id="v"></div></main></div></div>
+<nav class="bnav" id="bn" aria-label="Main"></nav>
+<button class="fab" id="fab" data-a="fab"></button>
+<div id="cel" class="cel" data-a="cls"></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">This app needs JavaScript turned on.</p></noscript>
+<script src="app.js"></script>
+<script>if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})</script>
+
+</body>
+</html>
