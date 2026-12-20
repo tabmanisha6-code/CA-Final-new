@@ -14,8 +14,10 @@ var PH=[
 var S;
 function def(){return{exam:"2027-05-02",tab:"home",subs:BASE.map(function(b){return{n:b[0],c:b[1].map(function(x){return{n:x,s:0}})}}),log:[],mocks:[],plan:{},rs:0,cal:{},cm:today().slice(0,7),sel:today()}}
 function load(){try{var r=localStorage.getItem(K);if(r){S=JSON.parse(r);S.cal=S.cal||{};S.cm=S.cm||today().slice(0,7);S.sel=S.sel||today();return}}catch(e){}S=def()}
-var RO=0;
-function save(){if(RO)return;try{sync()}catch(e){}try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+var RO=0,NS=0;
+function save(){if(RO)return;try{sync()}catch(e){}
+ try{localStorage.setItem(K,JSON.stringify(S));if(NS){NS=0;render()}}catch(e){if(!NS){NS=1;render()}}}
+function nsbanner(){return'<div class="card" style="background:#ffe4e4;border:1px solid #e66"><b>⚠️ This browser is not saving your data</b><div class="mu" style="margin:4px 0 0">Your changes will be lost when you close this page. Open this link in the normal <b>Chrome</b> app (not inside another app or a private tab), then use <b>Add to Home screen</b> and always open it from that icon.</div></div>'}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function iso(d){var o=d.getTimezoneOffset();return new Date(d-o*6e4).toISOString().slice(0,10)}
 function today(){return iso(new Date())}
@@ -379,7 +381,7 @@ function render(){
  HC=null;if(!VIEW[S.tab])S.tab="home";
  chrome();
  document.body.classList.toggle("ro",!!RO);
- var h=(RO?robanner():"")+VIEW[S.tab](),v=document.getElementById("v");
+ var h=(RO?robanner():"")+(NS&&!RO?nsbanner():"")+VIEW[S.tab](),v=document.getElementById("v");
  if(h!==LH||LT!==S.tab){
   var op=[].map.call(v.querySelectorAll("details"),function(d){return d.open}),same=LT===S.tab,y=window.scrollY;
   v.innerHTML=h;LH=h;LT=S.tab;
@@ -703,7 +705,8 @@ document.addEventListener("change",function(e){
  if(t.dataset.a==="pl"){S.plan[t.dataset.id]=t.checked;save()}
 });
 function boot(){
- var has=false;try{has=!!localStorage.getItem(K)}catch(e){}
+ var has=false;try{has=!!localStorage.getItem(K);localStorage.setItem("ca-probe","1");localStorage.removeItem("ca-probe")}catch(e){NS=1}
+ try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
  var go1=function(j){if(j){S=j;RO=1;S.tm={mode:"idle",n:0};S.cal=S.cal||{};S.cm=today().slice(0,7);S.sel=today();S.tab="home";fix();S.tm={mode:"idle",n:0}}else{load();fix()}render();setInterval(tick,1000);tick();if(RO)toast("Viewing shared progress")};
  if(has){go1(null);return}
  try{fetch("progress.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){go1(j&&j.subs&&j.exam&&Array.isArray(j.log)?j:null)}).catch(function(){go1(null)})}catch(e){go1(null)}}
